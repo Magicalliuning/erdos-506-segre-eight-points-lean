@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 506: Eight-Point Configuration Determining Fewer Than 21 Circles"
+  description: >-
+    Unconditional Lean 4 formalization of Erdos506.erdos_506.variants.segre_n_eq_eight,
+    constructing an explicit 8-point planar configuration (the origin together with
+    7 rational points on the unit circle containing 3 antipodal pairs) that is
+    neither collinear nor cospherical and determines at most 19 < C(7, 2) = 21 circles.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10", "51M04"]
+
+sources:
+  - title: "On the number of circles determined by n points"
+    authors:
+      - "P. D. T. A. Elliott"
+    type: "article"
+    location: "Acta Math. Acad. Sci. Hungar. 18 (1967), 181-188"
+    relationship: "independently-proves"
+    note: "Proves the existence of an 8-point non-collinear non-cospherical set with < C(7,2) = 21 circles (Segre's observation) via a rational circle-plus-center witness giving <= 19 circles."
+  - title: "Formal Conjectures: ErdosProblems/506.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/506.lean"
+    type: "formalization"
+    location: "FormalConjectures/ErdosProblems/506.lean"
+    relationship: "background"
+    license: "Apache-2.0"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalizes the full unconditional existential statement
+    Erdos506.erdos_506.variants.segre_n_eq_eight using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["gemini-4-neon-xhigh"]
+      framework: "Antigravity"
+      tool_setup: "Lean 4.35.0, Mathlib, lake comparator with NanoDa and con-ron"
+      cost:
+        wall_time: "under 30 minutes"
+        spend_usd: "not tracked"
+        hardware: "Linux build workstation"
+      prompting_notes: "Rational unit-circle witness plus origin with 3 antipodal pairs yielding <= 19 circles."
+  spend_usd: "not tracked"
+  notes: "End-to-end formalized and verified via Lean 4.35.0 kernel and lake comparator."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Magicalliuning"
+  notes: "Checked verbatim statement alignment against FormalConjectures/ErdosProblems/506.lean and verified with lake comparator (Lean kernel, NanoDa, con-ron)."
+
+alignment:
+  namespace: "Erdos506"
+  statements:
+    - source: "Segre / Elliott (1967); FormalConjectures/ErdosProblems/506.lean"
+      lean: "Erdos506.erdos_506.variants.segre_n_eq_eight"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to the target theorem statement in FormalConjectures."
+
+acknowledgements: "Mathlib community, Lean 4 team, Formal Conjectures authors, and Palomar Registry tooling."
